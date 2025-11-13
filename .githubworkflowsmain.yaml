@@ -1,0 +1,26 @@
+name: Despliegue a Surge.sh
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Desplegar Web
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          
+      - name: Instalar Surge
+        run: npm install -g surge
+        
+      - name: Desplegar a Surge
+        run: surge ./ --domain ElianGRON2.surge.sh
+        env:
+          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
